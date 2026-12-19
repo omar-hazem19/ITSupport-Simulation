@@ -1,5 +1,5 @@
 4
-Library Lab Cafeteria Dorm
+Library
 4
 B 3
 B 5
