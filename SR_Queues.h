@@ -3,6 +3,7 @@
 #include "Queue.h"
 #include "Ticket.h"
 
-class SR_Queue:public Queue<Ticket*>{
+class SR_Queue : public Queue<Ticket*>{
 };
+
 #endif

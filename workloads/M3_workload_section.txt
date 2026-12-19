@@ -1,0 +1,24 @@
+Workload - Member 3 (M3): Hamza Mohamed - 202511651
+
+Classes / files written by M3:
+- Tech_PriQueue.h     : Tech_PriQueue (PriQueue<Technician*>): list of FREE technicians, smallest TID first.
+- Busy_PriQueue.h     : Busy_PriQueue (PriQueue<Technician*>): list of BUSY technicians, earliest finish time
+                        first, then smaller TID (safe when a technician has no ticket). removeByRID removes the
+                        technician serving an NR ticket (in-service cancellation); SR/UR tickets are never removed.
+- TechnicianLists.h   : small header that includes the two technician lists above.
+- ServiceConfig.h     : ServiceConfig (category, duration) and Config_Queue (Queue<ServiceConfig*>) with
+                        addConfig and 1-based getConfig(problemCode).
+- ITUnit.h            : ITUnit: waiting UR / SR / NR lists, free ST / GT lists, addTicket, addTechnician and the
+                        centralized assignment assignTickets(currentTime, busy): UR first (GT then ST),
+                        then SR (ST only), then NR (GT only), smallest eligible technician ID, tickets stay
+                        waiting if nobody is free. Each assignment sets AT = ST = now, FT = ST + duration,
+                        status InService, links technician and ticket, and inserts the technician in busy.
+- test_m3.cpp         : Tests for all M3 classes, including a full run of the official sample.
+
+Phase 2 grading items mainly covered by M3 (fill the item numbers from the grading sheet):
+- UR assignment (GT first, then ST) and UR/SR/NR scheduling order
+- Smallest eligible technician ID selection
+- SR assignment (ST only) and NR assignment (GT only)
+- Service duration from the problem code (ServiceConfig / Config_Queue)
+- Assignment timing (AT, ST, FT) on the unit side
+- Busy list ordering by finish time and in-service cancellation lookup

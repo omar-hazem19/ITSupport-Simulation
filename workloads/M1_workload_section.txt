@@ -1,0 +1,33 @@
+Workload - Member 1 (M1): Mohamed Ahmed Mohamed - 202500299
+
+Classes / files written by M1:
+- Ticket.h      : Ticket data (type, RID, QT, LID, PC, PR, AT, ST, FT, TID, status),
+                  getters/setters for AT, ST, FT, status and technician ID,
+                  statistics helpers: waiting time WT = ST - QT,
+                  service time = FT - ST, resolution time = FT - QT.
+- Technician.h  : Technician data and its link to the current ticket,
+                  assign / finish / cancel(currentTime) (credits the minutes already
+                  worked when an in-service NR ticket is cancelled), busy time,
+                  utilization %, operator<< printing the technician ID.
+- Location.h    : Location data (LID, name) and location statistics
+                  (ticket, completed and cancelled counts, average waiting and
+                  resolution time).
+- CancelRecord.h: Cancellation record (CT, RID).
+- UI.h          : All console input/output: title, mode (I/S), input and output file
+                  names, Phase 2 Interactive screen for each minute (waiting UR/SR/NR,
+                  free ST/GT, in-service technicians with their tickets, completed,
+                  accepted and ignored cancellations), Enter-to-advance,
+                  Silent mode messages. The UI never reads or writes files.
+- test_m1.cpp   : Tests for all M1 classes and the UI screen.
+
+Test case prepared by M1:
+- tests/m1_zero_requests.txt : zero-request file with one cancellation of an
+  unknown ID (must be ignored).
+
+Phase 2 grading items mainly covered by M1:
+- 15 Assignment and Service Timing (AT, ST, FT, WT) - Ticket/Technician side
+- 20 Waiting and Resolution Time Statistics - Ticket helpers
+- 21 Technician Busy Time and Utilization - Technician side
+- 22 Location Statistics - Location side
+- 24 Interactive Mode and Enter-to-Advance - UI side
+- 26 UI Print Functions and List Printing

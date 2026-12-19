@@ -1,0 +1,27 @@
+Workload - Member 2 (M2): Gassar Hares - 202500008
+
+Classes / files written by M2:
+- Queue.h       : Generic linked-list Node, Queue (FIFO), and PriQueue (abstract
+                  priority queue) templates. Includes safe empty/bounds checks,
+                  rear pointer resets, getEntry (1-based), and virtual destructor
+                  that frees Node objects only (never pointed-to data).
+- TicketLists.h : UR_PriQueue (PR desc, QT asc, RID asc),
+                  Completed_PriQueue (FT asc, RID asc),
+                  NR_Queue (FIFO with removeByRID returning original Ticket* without deleting it),
+                  and operator<< for Ticket*.
+- SR_Queues.h   : SR_Queue (FIFO queue for SR tickets).
+- test_lists.cpp: Unit tests covering empty/single queues, FIFO, UR and Completed
+                  tie-breakers, NR removeByRID (head/middle/tail/single/missing),
+                  enqueue after removing last/only item, and pointer identity.
+
+Test cases prepared by M2:
+- sample_input.txt      : Main comprehensive sample input (32 requests, 7 cancellations).
+- ur_tiebreak_input.txt : Focused UR tie-breaking test (equal PR, equal QT, RID order,
+                          plus ignored UR cancellation).
+
+Phase 2 grading items mainly covered by M2:
+- 6  Waiting NR Cancellation (NR_Queue::removeByRID)
+- 10 UR Priority Ordering (PR, QT, RID)
+- 12 SR Assignment (FCFS queue structure)
+- 13 NR Assignment (FCFS queue structure)
+- 23 Output File Writer and Sorting (Completed_PriQueue: FT, RID)

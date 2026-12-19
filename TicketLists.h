@@ -6,14 +6,25 @@
 #include "Queue.h"
 using namespace std;
 
-inline ostream& operator << (ostream& os , Ticket* t){
-    os << t->getRequestID();
+inline ostream& operator<<(ostream& os, Ticket* t){
+    if (t == nullptr){
+        os << "none";
+    }
+    else{
+        os << t->getRequestID();
+    }
     return os;
 }
 
 class UR_PriQueue : public PriQueue<Ticket*>{
-    protected:
-    bool isHigher(Ticket* a , Ticket* b){
+protected:
+    bool isHigher(Ticket* a, Ticket* b) override{
+        if (a == nullptr){
+            return false;
+        }
+        if (b == nullptr){
+            return true;
+        }
         if (a->getPriority() != b->getPriority()){
             return a->getPriority() > b->getPriority();
         }
@@ -25,8 +36,14 @@ class UR_PriQueue : public PriQueue<Ticket*>{
 };
 
 class Completed_PriQueue : public PriQueue<Ticket*>{
-    protected:
-    bool isHigher(Ticket* a , Ticket* b){
+protected:
+    bool isHigher(Ticket* a, Ticket* b) override{
+        if (a == nullptr){
+            return false;
+        }
+        if (b == nullptr){
+            return true;
+        }
         if (a->getFinishTime() != b->getFinishTime()){
             return a->getFinishTime() < b->getFinishTime();
         }
@@ -34,26 +51,26 @@ class Completed_PriQueue : public PriQueue<Ticket*>{
     }
 };
 
-class NR_Queue : public Queue<Ticket*>{ // to delete any ticket from anywhere
-    public:
-    bool removeByRID(int rid , Ticket*& out){ 
+class NR_Queue : public Queue<Ticket*>{
+public:
+    bool removeByRID(int rid, Ticket*& out){
         Node<Ticket*>* prev = nullptr;
-        Node<Ticket*>* cur = this->front; 
+        Node<Ticket*>* cur = front;
 
         while (cur != nullptr){
-            if (cur->data->getRequestID() == rid){
+            if (cur->data != nullptr && cur->data->getRequestID() == rid){
                 if (prev == nullptr){
-                    this->front = cur->next; 
+                    front = cur->next;
                 }
                 else{
                     prev->next = cur->next;
                 }
-                if(cur == this->rear){ 
-                    this->rear = prev; 
+                if (cur == rear){
+                    rear = prev;
                 }
                 out = cur->data;
                 delete cur;
-                this->count = this->count - 1; 
+                count = count - 1;
                 return true;
             }
             prev = cur;
@@ -62,4 +79,5 @@ class NR_Queue : public Queue<Ticket*>{ // to delete any ticket from anywhere
         return false;
     }
 };
+
 #endif

@@ -3,14 +3,22 @@
 #include "Queue.h"
 #include "Technician.h"
 
-class Tech_PriQueue:public PriQueue<Technician*>{
-    protected:
-    bool isHigher(Technician* a, Technician* b)override{
+class Tech_PriQueue : public PriQueue<Technician*>{
+protected:
+    bool isHigher(Technician* a, Technician* b) override{
+        if (a == nullptr){
+            return false;
+        }
+        if (b == nullptr){
+            return true;
+        }
         return a->getTID() < b->getTID();
     }
-    public:
+
+public:
     void insert(Technician* t){
         enqueue(t);
     }
 };
+
 #endif

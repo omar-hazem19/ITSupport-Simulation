@@ -1,5 +1,5 @@
 #include <iostream>
-#include "../TicketLists.h"
+#include "TicketLists.h"
 using namespace std;
 
 Ticket* mk(int rid, int qt, int pr = 0){
@@ -125,6 +125,38 @@ void testPointerIdentity(){
     delete original;
 }
 
+void testQueueEdgeCases(){
+    Queue<Ticket*> q;
+    Ticket* a = mk(10,1);
+    Ticket* b = mk(20,2);
+    Ticket* out = nullptr;
+    
+    check(!q.getEntry(1,out) && !q.getEntry(0,out), "Q_Edge getEntry on empty");
+    q.enqueue(a);
+    check(q.dequeue(out) && out == a && q.isEmpty(), "Q_Edge dequeue single item");
+    
+    q.enqueue(b);
+    check(q.getCount() == 1 && q.peek(out) && out == b, "Q_Edge enqueue after empty");
+    
+    delete a;
+    delete b;
+}
+
+void testRemoveSingleNR(){
+    NR_Queue q;
+    Ticket* a = mk(50,1);
+    Ticket* b = mk(60,2);
+    Ticket* out = nullptr;
+    
+    q.enqueue(a);
+    check(q.removeByRID(50,out) && out == a && q.isEmpty() && q.getCount() == 0, "NR_Single remove only item");
+    q.enqueue(b);
+    check(q.getCount() == 1 && q.peek(out) && out == b, "NR_Single enqueue after removing only item");
+    
+    delete a;
+    delete b;
+}
+
 int main(){
     testEmpty();
     testOne();
@@ -133,5 +165,7 @@ int main(){
     testCancel();
     testCompleted();
     testPointerIdentity();
+    testQueueEdgeCases();
+    testRemoveSingleNR();
     return 0;
 }

@@ -1,9 +1,7 @@
-#include <cstdlib>
 #include "Organizer.h"
 
 int main(){
-    srand(time(0));      // seed the random numbers once
     Organizer org;
-    org.simulatePhase1();
+    org.simulatePhase2();
     return 0;
 }
