@@ -1,0 +1,69 @@
+Workload - Member 4 (M4): Omar Hazem Farouk Hanafy - 202511152
+
+Classes / files written by M4:
+- Organizer.h : Organizer class. Owns every Ticket, Technician, ServiceConfig and
+                Location, and runs the whole application:
+                - loadFile(): reads the input file ("CT RID" cancellation format),
+                  validates every value (location IDs, problem codes, categories
+                  B for NR/UR and H for SR, durations > 0, times >= 1), creates each
+                  Ticket and Technician once with new, and fills the locations.
+                - clearData(): the single place that frees memory. It is used by the
+                  destructor, at the start of every load and after a failed load.
+                  It deletes tickets from whichever list they ended in, tickets still
+                  in service (reached through busy), technicians (only through
+                  allTechs), ServiceConfig objects and the locations array.
+                - runSimulation(mode): the Phase 2 minute loop in the required order:
+                  1 finish due services, 2 insert arrivals, 3 process cancellations,
+                  4 centralized assignment (ITUnit), 5 statistics, 6 Interactive screen
+                  and Enter. It stops when nothing is left, or with a warning when only
+                  tickets that can never be served remain.
+                - processCancellation(): waiting NR cancelled from the NR list, in-service
+                  NR cancelled through busy (technician credited with currentTime - ST),
+                  everything else (SR, UR, completed, unknown ID) counted as ignored.
+                - writeOutput(): writes the output file. It never uses the UI, and the
+                  file is identical in Silent and Interactive modes.
+- main.cpp    : Creates one Organizer and calls simulatePhase2(). The random Phase 1.2
+                simulation (rand/srand) was removed.
+
+Integration fixes made in M4's files (to match M1, M2 and M3):
+- Config stored as Config_Queue (pointers), passed to ITUnit with setConfig().
+- Technicians are added to ITUnit with addTechnician(), so they are never copied.
+- Tickets are removed from waiting lists with removeByRID, which returns the same pointer.
+- Copying Organizer is disabled, so the owned pointers cannot be double-deleted.
+
+Test cases prepared by M4 (inputs with expected outputs, checked against an
+independent simulation of the Phase 2 rules):
+- tests/1.txt : same-minute cases: arrival and cancellation in the same minute, a
+                cancellation in the minute a ticket finishes (ignored), an in-service
+                NR cancellation (busy time credited), an unknown ID (ignored).
+                Expected: 4 completed, 3 cancelled, 2 ignored, simulation time 15.
+                Silent and Interactive output files are identical.
+- tests/2.txt : ignored cancellations of every kind: in-service SR, in-service UR,
+                completed tickets, waiting UR, unknown ID, duplicate cancel. Cancellation
+                records are given in unsorted order.
+                Expected: 5 completed, 1 cancelled, 8 ignored, simulation time 9.
+- tests/3.txt : no ST technicians, so an SR can never be served. Tests the stop
+                condition and the warning.
+                Expected: 3 completed, 1 unserved, simulation stops at minute 7.
+- tests/4.txt : urgent tickets with equal priority (ordered by QT, then RID), a higher
+                priority UR arriving later, a UR using an ST when no GT is free,
+                and an NR cancelled in its arrival minute.
+                Expected: 7 completed, 1 cancelled, 3 ignored, simulation time 7.
+- tests/5.txt : larger case with 3 locations, 2 GTs and 1 ST. In-service NR
+                cancellations, waiting NR cancellations, and ignored SR and UR cancellations.
+                Expected: 6 completed, 4 cancelled, 2 ignored, simulation time 16.
+- tests/6.txt : the last cancellation records come after all services finish, so the
+                simulation must keep running until that minute. Includes an unknown ID.
+                Expected: 3 completed, 3 ignored, simulation time 9.
+
+Phase 2 grading items mainly covered by M4 (fill the item numbers from the grading sheet):
+- Main simulation function (Organizer loop, 6-step minute order)
+- Initialization and file loading (validation, no leaks on failed load)
+- Service completion and technician release
+- Waiting NR cancellation and in-service NR cancellation (through busy)
+- Ignored cancellations and same-minute cases
+- Global event ordering and time advancement / termination
+- Statistics collection and location statistics (counts and averages)
+- Output file writer and sorting (completed list is already in FT, RID order)
+- Silent mode and identical output
+- Preparation of the six comprehensive test inputs with their output files
